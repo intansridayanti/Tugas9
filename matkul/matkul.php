@@ -7,7 +7,7 @@ $conn = mysqli_connect($db_host, $db_user, $db_pass, $db_name);
 if (!$conn) {
     die("Gagal Terhubung MySQL: " . mysqli_connect_error());
 }
-$sql = "SELECT * FROM tbl_mahasiswa";
+$sql = "SELECT * FROM tbl_matkul";
 $query = mysqli_query($conn, $sql);
 if (!$query) {
     die('SQL Error: ' . mysqli_error($conn));
@@ -18,7 +18,7 @@ if (!$query) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Mahasiswa</title>
+    <title>Data Mata Kuliah</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -93,33 +93,39 @@ if (!$query) {
     <div class="menu">
         <h1>Menu Utama</h1>
         <ul>
-            <li><a href="Menuindex.php">Beranda</a></li>
-            <li><a href="Dosen.php">Dosen</a></li>
-            <li><a href="Matkul.php">Mata Kuliah</a></li>
-            <li><a href="Nilai.php">Nilai</a></li>
+            <li><a href="../Menuindex.php">Beranda</a></li>
+            <li><a href="../Dosen/Dosen.php">Dosen</a></li>
+            <li><a href="../Mahasiswa/Mahasiswa.php">Mahasiswa</a></li>
+            <li><a href="../matkul/matkul.php">Mata Kuliah</a></li>
+            <li><a href="../nilai/nilai.php">Nilai</a></li>
         </ul>
     </div>
 
     <div class="table-container">
-        <h2>Data Mahasiswa</h2>
+        <h2>Data Mata Kuliah</h2>
+        <a href="tambah.php"><button style="position: relative; left: 94%" href="matkul/tambah.php">Tambah</button></a>
+        <br><br>
         <table>
             <thead>
                 <tr>
-                    <th>NIM</th>
-                    <th>Nama</th>
-                    <th>Prodi</th>
-                    <th>Angkatan</th>
-                    <th>Email</th>
+                    <th>kode_matkul</th>
+                    <th>Nama Mata Kuliah</th>
+                    <th>SKS</th>
+                    <th>NIDN</th>
+                    <th>Aksi</th>
                 </tr>
             </thead>
             <tbody>
                 <?php while ($row = mysqli_fetch_array($query)) : ?>
                     <tr>
-                        <td><?php echo $row['nim']; ?></td>
-                        <td><?php echo $row['nama']; ?></td>
-                        <td><?php echo $row['prodi']; ?></td>
-                        <td><?php echo $row['angkatan']; ?></td>
-                        <td><?php echo $row['email']; ?></td>
+                        <td><?php echo $row['kodeMatkul']; ?></td>
+                        <td><?php echo $row['namaMatkul']; ?></td>
+                        <td><?php echo $row['sks']; ?></td>
+                        <td><?php echo $row['nidn']; ?></td>
+                    <td>
+                            <a href="edit.php?kodeMatkul=<?php echo $row['kodeMatkul']; ?>">Edit</a> |
+                            <a href="hapus.php?kodeMatkul=<?php echo $row['kodeMatkul']; ?>">Hapus</a>
+                    </td>
                     </tr>
                 <?php endwhile; ?>
             </tbody>

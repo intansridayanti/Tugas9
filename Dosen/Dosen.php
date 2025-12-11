@@ -15,6 +15,7 @@ if (!$query) {
 ?>
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -73,7 +74,8 @@ if (!$query) {
             border-collapse: collapse;
         }
 
-        table th, table td {
+        table th,
+        table td {
             padding: 12px;
             text-align: left;
             border: 1px solid #ddd;
@@ -89,19 +91,23 @@ if (!$query) {
         }
     </style>
 </head>
+
 <body>
     <div class="menu">
         <h1>Menu Utama</h1>
         <ul>
-            <li><a href="Menuindex.php">Beranda</a></li>
-            <li><a href="Dosen.php">Dosen</a></li>
-            <li><a href="Matkul.php">Mata Kuliah</a></li>
-            <li><a href="Nilai.php">Nilai</a></li>
+            <li><a href="../Menuindex.php">Beranda</a></li>
+            <li><a href="../Dosen/Dosen.php">Dosen</a></li>
+            <li><a href="../Mahasiswa/Mahasiswa.php">Mahasiswa</a></li>
+            <li><a href="../matkul/matkul.php">Mata Kuliah</a></li>
+            <li><a href="../Nilai/Nilai.php">Nilai</a></li>
         </ul>
     </div>
 
     <div class="table-container">
         <h2>Data Dosen</h2>
+        <a href="tambah.php"><button style="position: relative; left: 94%" href="Dosen/tambah.php">Tambah</button></a>
+        <br><br>
         <table>
             <thead>
                 <tr>
@@ -109,6 +115,7 @@ if (!$query) {
                     <th>Nama</th>
                     <th>Prodi</th>
                     <th>Email</th>
+                    <th>Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -118,12 +125,17 @@ if (!$query) {
                         <td><?php echo $row['nama']; ?></td>
                         <td><?php echo $row['prodi']; ?></td>
                         <td><?php echo $row['email']; ?></td>
+                        <td>
+                            <a href="edit.php?nidn=<?php echo $row['nidn']; ?>">Edit</a>
+                            <a href="hapus.php?nidn=<?php echo $row['nidn']; ?>">Hapus</a>
+                        </td>
                     </tr>
                 <?php endwhile; ?>
             </tbody>
         </table>
     </div>
 </body>
+
 </html>
 <?php
 mysqli_free_result($query);

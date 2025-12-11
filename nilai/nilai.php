@@ -91,17 +91,21 @@ if (!$query) {
 </head>
 <body>
     <div class="menu">
-        <h1>Menu Utama</h1>
+        <h2>Menu Utama</h2>
+        <a href="tambah.php"><button style="position: relative; left: 94%" href="nilai/tambah.php">Tambah</button></a>
         <ul>
-            <li><a href="Menuindex.php">Beranda</a></li>
-            <li><a href="Dosen.php">Dosen</a></li>
-            <li><a href="Matkul.php">Mata Kuliah</a></li>
-            <li><a href="Nilai.php">Nilai</a></li>
+            <li><a href="../Menuindex.php">Beranda</a></li>
+            <li><a href="../Dosen/Dosen.php">Dosen</a></li>
+            <li><a href="../Mahasiswa/Mahasiswa.php">Mahasiswa</a></li>
+            <li><a href="../matkul/matkul.php">Mata Kuliah</a></li>
+            <li><a href="../nilai/nilai.php">Nilai</a></li>
         </ul>
     </div>
 
     <div class="table-container">
         <h2>Data Nilai</h2>
+        <a href="tambah.php"><button style="position: relative; left: 94%" href="nilai/tambah.php">Tambah</button></a>
+        <br><br>
         <table>
             <thead>
                 <tr>
@@ -111,6 +115,7 @@ if (!$query) {
                     <th>Kode Matkul</th>
                     <th>NIM</th>
                     <th>NIDN</th>
+                    <th>Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -122,6 +127,10 @@ if (!$query) {
                         <td><?php echo $row['kodeMatkul']; ?></td>
                         <td><?php echo $row['nim']; ?></td>
                         <td><?php echo $row['nidn']; ?></td>
+                        <td>
+                            <a href="edit.php?id_nilai=<?php echo $row['id_nilai']; ?>">Edit</a>
+                            <a href="hapus.php?id_nilai=<?php echo $row['id_nilai']; ?>">Hapus</a>
+                        </td>
                     </tr>
                 <?php endwhile; ?>
             </tbody>

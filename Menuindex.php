@@ -13,6 +13,24 @@
             background-color: #f4f4f4;
         }
 
+        header {
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header .user-info {
+            font-size: 14px;
+        }
+
+        header .user-info p {
+            margin: 0;
+            font-weight: normal;
+        }
+
         .menu {
             background-color: #333;
             color: white;
@@ -53,33 +71,27 @@
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
             margin-bottom: 20px;
         }
-
-        .user-info {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        .user-info p {
-            font-size: 18px;
-            font-weight: bold;
-        }
     </style>
 </head>
 
 <body>
+    <header>
+        <div class="user-info">
+            <p>Intan Sri Dayanti</p>
+            <p>202404007</p>
+            <p>Teknologi Rekayasa Perangkat Lunak</p>
+        </div>
+    </header>
+
     <div class="menu">
         <h1>Menu Utama</h1>
         <ul>
-            <li><a href="Dosen.php">Dosen</a></li>
-            <li><a href="Mahasiswa.php">Mahasiswa</a></li>
-            <li><a href="Matkul.php">Mata Kuliah</a></li>
-            <li><a href="Nilai.php">Nilai</a></li>
-        </ul>
-    </div>
+            <li><a href="Dosen/Dosen.php">Dosen</a></li>
+            <li><a href="Mahasiswa/Mahasiswa.php">Mahasiswa</a></li>
+            <li><a href="Matkul/Matkul.php">Mata Kuliah</a></li>
+            <li><a href="Nilai/Nilai.php">Nilai</a></li>
 
-    <div class="user-info">
-        <p>Nama: Intan Sri Dayanti</p>
-        <p>NIM: 202404007</p>
+        </ul>
     </div>
 
     <div class="section">
