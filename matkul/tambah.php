@@ -1,5 +1,10 @@
 
 <?php
+include '../blok.php';
+if ($_SESSION['role'] == 'mhs') {
+    header('Location: matkul.php');
+    exit();
+}
 include '../koneksi.php';
 
 $queryDosen = "SELECT tbl_dosen.nidn, tbl_dosen.nama FROM tbl_dosen";

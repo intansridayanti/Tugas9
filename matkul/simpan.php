@@ -1,4 +1,5 @@
 <?php
+include '../blok.php';
 include '../koneksi.php'; // Masukkan koneksi database
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {

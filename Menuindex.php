@@ -1,3 +1,7 @@
+<?php
+include 'blok.php';
+include 'koneksi.php';
+?>
 <!DOCTYPE html>
 <html lang="id">
 
@@ -90,6 +94,7 @@
             <li><a href="Mahasiswa/Mahasiswa.php">Mahasiswa</a></li>
             <li><a href="Matkul/Matkul.php">Mata Kuliah</a></li>
             <li><a href="Nilai/Nilai.php">Nilai</a></li>
+            <li><a href="logout.php">Logout</a></li>
 
         </ul>
     </div>

@@ -1,4 +1,5 @@
 <?php
+include '../blok.php';
 $db_host = "localhost";
 $db_user = "root";
 $db_pass = "";
@@ -98,11 +99,14 @@ if (!$query) {
             <li><a href="../Mahasiswa/Mahasiswa.php">Mahasiswa</a></li>
             <li><a href="../matkul/matkul.php">Mata Kuliah</a></li>
             <li><a href="../nilai/nilai.php">Nilai</a></li>
+            <li><a href="../logout.php">Logout</a></li>
         </ul>
     </div>
 
     <div class="table-container">
         <h2>Data Mata Kuliah</h2>
+        <p>user ini : <?= $_SESSION['login_user'] ?></p>
+        <P>role ini : <?= $_SESSION['role'] ?></P>
         <a href="tambah.php"><button style="position: relative; left: 94%" href="matkul/tambah.php">Tambah</button></a>
         <br><br>
         <table>

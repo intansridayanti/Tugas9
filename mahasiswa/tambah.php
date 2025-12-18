@@ -1,3 +1,10 @@
+<?php
+include '../blok.php';
+if ($_SESSION['role'] == 'mhs') {
+    header('Location: Mahasiswa.php');
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>

@@ -1,4 +1,9 @@
 <?php
+include '../blok.php';
+if ($_SESSION['role'] == 'mhs') {
+    header('Location: matkul.php');
+    exit();
+}
 include '../koneksi.php'; // Masukkan koneksi database
 
 if (isset($_GET['kodeMatkul'])) {

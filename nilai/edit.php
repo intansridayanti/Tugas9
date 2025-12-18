@@ -1,4 +1,9 @@
 <?php
+include '../blok.php';
+if ($_SESSION['role'] == 'mhs') {
+    header('Location: nilai.php');
+    exit();
+}
 // Buka koneksi ke database
 include '../koneksi.php';
 
