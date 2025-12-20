@@ -108,8 +108,8 @@ if (!$query) {
 
     <div class="table-container">
         <h2>Data Dosen</h2>
-        <p><strong>user ini :</strong> <?= $_SESSION['login_user'] ?></p>
-        <p><strong>role ini :</strong> <?= $_SESSION['role'] ?></p>
+        <p>user ini :<?= $_SESSION['login_user'] ?></p>
+        <p>role ini :<?= $_SESSION['role'] ?></p>
         <a href="tambah.php"><button style="position: relative; left: 94%" href="Dosen/tambah.php">Tambah</button></a>
         <br><br>
         <table>

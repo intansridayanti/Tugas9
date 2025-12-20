@@ -112,8 +112,9 @@ if (!$query) {
         <table>
             <thead>
                 <tr>
-                    <th>foto</th>
+                    
                     <th>NIM</th>
+                    <th>Foto</th>
                     <th>Nama</th>
                     <th>Prodi</th>
                     <th>Angkatan</th>
@@ -124,8 +125,12 @@ if (!$query) {
             <tbody>
                 <?php while ($row = mysqli_fetch_array($query)) : ?>
                     <tr>
-                        <td><img src="<?php echo $row['foto']; ?>" alt="Foto Mahasiswa" width="100"></td>
+                        
                         <td><?php echo $row['nim']; ?></td>
+                        <td style="text-align: center;">
+                        <img src="<?php echo $row['foto']; ?>" alt="add" width="50">
+                        </td>
+
                         <td><?php echo $row['nama']; ?></td>
                         <td><?php echo $row['prodi']; ?></td>
                         <td><?php echo $row['angkatan']; ?></td>
