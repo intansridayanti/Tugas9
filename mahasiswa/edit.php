@@ -124,7 +124,8 @@ $dosen = mysqli_fetch_array($data);
         <div class="menu">
             <h1>Data Mahasiswa</h1>
         </div>
-        <form action="proses_edit.php" method="post">
+            <h3>Edit Data Mahasiswa</h3>
+            <form action="proses_edit.php" method="post" enctype="multipart/form-data">
             <table>
                 <tr>
                     <td>NIM</td>
@@ -150,6 +151,11 @@ $dosen = mysqli_fetch_array($data);
                     <td>Email</td>
                     <td><input type="email" name="email" value="<?= $dosen['email']; ?>"></td>
                 </tr>
+                <td>Foto</td>
+                <td>
+                    <img src="<?= $mhs['foto']; ?>"  width="100px" height="auto"><br>
+                    <input type="file" name="fileFoto" id=""></td>
+            </tr>
                 <tr>
                     <td colspan="2" style="text-align: center;">
                         <input type="submit" value="Update">

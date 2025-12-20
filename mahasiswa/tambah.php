@@ -89,6 +89,7 @@ if ($_SESSION['role'] == 'mhs') {
     <div class="container">
         <div class="menu">
             <h1>Tambah Mahasiswa</h1>
+            <form action="simpan.php" method="post" enctype="multipart/form-data">
         </div>
 
         <div class="form-container">
@@ -105,6 +106,9 @@ if ($_SESSION['role'] == 'mhs') {
                 <label for="email">Email</label>
                 <input type="email" id="email" name="email" required>
 
+                <label for="foto">Foto</label>
+                <input type="file" name="fileFoto" required>
+            </tr>
                 <button type="submit">Simpan</button>
             </form>
         </div>

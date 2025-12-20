@@ -2,22 +2,30 @@
 include '../blok.php';
 include '../koneksi.php'; // Masukkan koneksi database
 
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    // Ambil data dari form
-    $nim = $_POST['nim'];
-    $nama = $_POST['nama'];
-    $prodi = $_POST['prodi'];
-    $email = $_POST['email'];
+$namaFile = $_FILES['fileFoto']['name'];
+$lokasiSementara = $_FILES['fileFoto']['tmp_name'];
+$lokasiTujuan = "../folderFoto/" . $namaFile;
 
-    // Query untuk menyimpan data dosen
-    $querySimpan = "INSERT INTO tbl_mahasiswa(nim, nama, prodi, email) VALUES ('$nim', '$nama', '$prodi', '$email')";
+$terupload = move_uploaded_file($lokasiSementara, $lokasiTujuan);
+echo $terupload;
 
-    if (mysqli_query($conn, $querySimpan)) {
-        header('Location: mahasiswa.php'); // Arahkan kembali ke halaman dosen setelah simpan
-    } else {
-        die('Gagal menyimpan data: ' . mysqli_error($conn));
-    }
+if ($terupload) 
+{
+$vnim = $_POST['nim'];
+$vnama = $_POST['nama'];
+$vprodi = $_POST['prodi'];
+$vemail = $_POST['email'];
+$vfoto = $lokasiTujuan;
+
+//sintak query untuk insert data ke table
+$querySimpan ="INSERT INTO tbl_mahasiswa (nim,nama,prodi,email,foto) 
+VALUES ('$vnim','$vnama','$vprodi','$vemail','$vfoto')";
+mysqli_query($conn, $querySimpan);
+
+
+header('location:mahasiswa.php');
+} else {
+    echo "Upload  Gagal";
 }
-
 mysqli_close($conn);
 ?>
